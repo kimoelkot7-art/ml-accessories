@@ -48,6 +48,9 @@
             ? Math.round(total * 0.25)
             : (total >= 500 ? Math.round(total * 0.15) : 0);
         };
+        window.mlOfferPct = function (now) {
+          return window.mlOfferActive(now) ? 25 : 15;
+        };
         window.mlOfferBanner = function (regularText, now) {
           if (!window.mlOfferActive(now)) return regularText;
           return document.documentElement.lang === "en"
