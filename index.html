@@ -45,9 +45,11 @@
         };
         window.mlOfferEnd = offerEnd;
         window.mlPriceRevert = {"p040": 650, "p038": 550, "p039": 550, "p025": 350, "p027": 350, "p042": 350, "p041": 300, "p002": 250, "p003": 250, "p005": 250, "p014": 250, "p016": 250, "p031": 250, "p033": 250, "p037": 250, "p034": 225, "p035": 225, "p011": 200, "p020": 200, "p045": 200, "p034": 225, "p035": 225};
-        /* The raised bases are NOT auto-reverted at close: at 28 Dec 18:00 Cairo the
-           25% comes off and the banner returns, prices stay as they are. mlPriceRevert
-           is the reference list (original base) for the handover at close. */
+        /* 28 Dec 2026, after the offer closed: Kimo decided the new prices and they are
+           applied in the catalogue (assets/index-mlfix1.js). The name box is 700, the
+           black and silver boxes are 500, and the other 17 raised pieces are back to
+           their original base. mlPriceRevert below is now only the pre-raise record:
+           it still matches those 17, but not the three boxes. */
         window.mlBasePrice = function (p) { return p ? p.price : p; };
         window.mlOfferDiscount = function (total, now) {
           return window.mlOfferActive(now)
@@ -234,33 +236,10 @@
       })();
     </script>
     <script data-goatcounter="https://mlstore.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script type="module" crossorigin src="./assets/index-mlfix1.js"></script>
+    <script type="module" crossorigin src="./assets/index-mlfix1 (6).js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DjYDaNf8.css">
   </head>
   <body>
     <div id="root"></div>
-      <script>
-      (function () {
-        var root = document.getElementById("root");
-        if (!root) return;
-        function updateOfferHeading() {
-          if (!window.mlOfferEnd || Date.now() < window.mlOfferEnd) return;
-          var sections = root.querySelectorAll("section[aria-label]");
-          var section = Array.prototype.find.call(sections, function (item) {
-            return /48/.test(item.getAttribute("aria-label") || "");
-          });
-          if (!section) return;
-          var heading = section.querySelector("h2");
-          if (!heading) return;
-          var label = document.documentElement.lang === "en" ? "Base prices" : "الأسعار الأساسية";
-          if (heading.textContent !== label) heading.textContent = label;
-          if (section.getAttribute("aria-label") !== label) section.setAttribute("aria-label", label);
-          var subtitle = heading.nextElementSibling;
-          if (subtitle && subtitle.tagName === "P" && subtitle.textContent.trim() === label) subtitle.remove();
-        }
-        new MutationObserver(updateOfferHeading).observe(root, { childList: true, subtree: true });
-        updateOfferHeading();
-      })();
-    </script>
-</body>
+  </body>
 </html>
